@@ -17,7 +17,7 @@ dotnet pack --configuration Release -p:Version=<version> --output .
 
 CI additionally passes `-p:AssemblyVersion` (pinned to the major) and `-p:FileVersion`; see `.github/workflows/publish-nuget.yml`.
 
-The test project targets `net11.0` only. Code coverage is collected by `coverlet`; CI enforces a minimum of 98% line and branch coverage.
+The test project targets `net11.0` only. Code coverage is collected by `coverlet`; CI enforces a minimum of 98% line coverage; branch coverage is reported but not enforced.
 
 ## Architecture
 
