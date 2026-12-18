@@ -45,9 +45,11 @@ public sealed record HyphenStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new HyphenString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HyphenString().Equals(new object())
+        );
     }
 
     [Fact]

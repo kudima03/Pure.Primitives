@@ -66,9 +66,11 @@ public sealed record DecimalTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Decimal(0.187946582364598632987465M).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Decimal(0.187946582364598632987465M).Equals(new object())
+        );
     }
 
     [Fact]

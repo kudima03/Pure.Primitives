@@ -45,9 +45,11 @@ public sealed record CommaStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new CommaString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CommaString().Equals(new object())
+        );
     }
 
     [Fact]

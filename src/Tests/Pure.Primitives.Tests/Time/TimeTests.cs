@@ -184,10 +184,10 @@ public sealed record TimeTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(
-            new Time(new UShort(1), new UShort(1), new UShort(2000)).Equals(null)
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Time(new UShort(1), new UShort(1), new UShort(2000)).Equals(new object())
         );
     }
 

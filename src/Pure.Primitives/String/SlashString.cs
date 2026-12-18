@@ -15,7 +15,7 @@ public sealed record SlashString : IString
 
     public bool Equals(SlashString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

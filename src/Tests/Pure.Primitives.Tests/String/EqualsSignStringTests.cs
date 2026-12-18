@@ -45,9 +45,11 @@ public sealed record EqualsSignStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new EqualsSignString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new EqualsSignString().Equals(new object())
+        );
     }
 
     [Fact]

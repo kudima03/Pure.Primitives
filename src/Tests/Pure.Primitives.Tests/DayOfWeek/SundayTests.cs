@@ -22,9 +22,11 @@ public sealed record SundayTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Sunday().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Sunday().Equals(new object())
+        );
     }
 
     [Fact]

@@ -45,9 +45,11 @@ public sealed record PlusStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new PlusString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PlusString().Equals(new object())
+        );
     }
 
     [Fact]

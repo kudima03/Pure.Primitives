@@ -343,9 +343,11 @@ public sealed record StringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new String("Test Value").Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new String("Test Value").Equals(new object())
+        );
     }
 
     [Fact]

@@ -45,9 +45,11 @@ public sealed record PipeStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new PipeString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PipeString().Equals(new object())
+        );
     }
 
     [Fact]

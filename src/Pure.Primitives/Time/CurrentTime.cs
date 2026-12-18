@@ -23,7 +23,7 @@ public sealed record CurrentTime : ITime
 
     public bool Equals(CurrentTime? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

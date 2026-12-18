@@ -21,9 +21,11 @@ public sealed record MaxDoubleTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxDouble().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxDouble().Equals(new object())
+        );
     }
 
     [Fact]

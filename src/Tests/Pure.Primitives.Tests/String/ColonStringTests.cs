@@ -45,9 +45,11 @@ public sealed record ColonStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new ColonString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ColonString().Equals(new object())
+        );
     }
 
     [Fact]

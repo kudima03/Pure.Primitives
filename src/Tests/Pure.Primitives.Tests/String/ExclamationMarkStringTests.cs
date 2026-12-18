@@ -45,9 +45,11 @@ public sealed record ExclamationMarkStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new ExclamationMarkString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ExclamationMarkString().Equals(new object())
+        );
     }
 
     [Fact]

@@ -39,9 +39,11 @@ public sealed record GuidTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Guid().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Guid().Equals(new object())
+        );
     }
 
     [Fact]

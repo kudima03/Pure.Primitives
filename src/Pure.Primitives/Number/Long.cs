@@ -30,7 +30,7 @@ public sealed record Long : INumber<long>
 
     public bool Equals(Long? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

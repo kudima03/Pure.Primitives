@@ -64,9 +64,11 @@ public sealed record DateTimeTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new DateTime(new Date(DateOnly.MaxValue)).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateTime(new Date(DateOnly.MaxValue)).Equals(new object())
+        );
     }
 
     [Fact]

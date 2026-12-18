@@ -101,9 +101,11 @@ public sealed record CurrentTimeTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new CurrentTime().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CurrentTime().Equals(new object())
+        );
     }
 
     [Fact]

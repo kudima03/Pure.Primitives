@@ -21,9 +21,11 @@ public sealed record MaxFloatTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxFloat().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxFloat().Equals(new object())
+        );
     }
 
     [Fact]

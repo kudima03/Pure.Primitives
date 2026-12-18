@@ -15,7 +15,7 @@ public sealed record SemicolonString : IString
 
     public bool Equals(SemicolonString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

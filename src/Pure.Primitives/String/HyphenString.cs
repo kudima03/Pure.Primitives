@@ -15,7 +15,7 @@ public sealed record HyphenString : IString
 
     public bool Equals(HyphenString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

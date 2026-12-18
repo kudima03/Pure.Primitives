@@ -14,7 +14,7 @@ public sealed record CurrentDate : IDate
 
     public bool Equals(CurrentDate? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

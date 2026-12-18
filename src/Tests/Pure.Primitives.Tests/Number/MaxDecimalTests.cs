@@ -21,9 +21,11 @@ public sealed record MaxDecimalTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxDecimal().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxDecimal().Equals(new object())
+        );
     }
 
     [Fact]

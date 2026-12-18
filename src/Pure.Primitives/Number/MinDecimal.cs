@@ -8,7 +8,7 @@ public sealed record MinDecimal : INumber<decimal>
 
     public bool Equals(MinDecimal? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

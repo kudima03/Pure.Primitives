@@ -45,9 +45,11 @@ public sealed record AsteriskStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new AsteriskString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AsteriskString().Equals(new object())
+        );
     }
 
     [Fact]

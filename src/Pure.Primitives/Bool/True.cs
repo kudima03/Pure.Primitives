@@ -8,7 +8,7 @@ public sealed record True : IBool
 
     public bool Equals(True? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

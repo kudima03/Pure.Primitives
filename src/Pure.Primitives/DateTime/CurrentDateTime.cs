@@ -33,7 +33,7 @@ public sealed record CurrentDateTime : IDateTime
 
     public bool Equals(CurrentDateTime? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

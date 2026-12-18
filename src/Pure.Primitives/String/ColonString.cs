@@ -15,7 +15,7 @@ public sealed record ColonString : IString
 
     public bool Equals(ColonString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

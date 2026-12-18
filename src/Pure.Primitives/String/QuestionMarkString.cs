@@ -15,7 +15,7 @@ public sealed record QuestionMarkString : IString
 
     public bool Equals(QuestionMarkString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

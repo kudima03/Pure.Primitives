@@ -15,7 +15,7 @@ public sealed record LessThanString : IString
 
     public bool Equals(LessThanString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

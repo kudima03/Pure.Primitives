@@ -29,7 +29,7 @@ public sealed record CurrentTimeSnapshot : ITime
 
     public bool Equals(CurrentTimeSnapshot? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

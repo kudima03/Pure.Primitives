@@ -105,7 +105,7 @@ public sealed record Time : ITime
 
     public bool Equals(Time? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

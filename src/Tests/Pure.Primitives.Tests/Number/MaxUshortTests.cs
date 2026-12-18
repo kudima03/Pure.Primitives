@@ -21,9 +21,11 @@ public sealed record MaxUshortTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxUshort().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxUshort().Equals(new object())
+        );
     }
 
     [Fact]

@@ -8,7 +8,7 @@ public sealed record MaxDecimal : INumber<decimal>
 
     public bool Equals(MaxDecimal? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

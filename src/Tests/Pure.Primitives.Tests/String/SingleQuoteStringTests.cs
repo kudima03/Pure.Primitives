@@ -45,9 +45,11 @@ public sealed record SingleQuoteStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new SingleQuoteString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SingleQuoteString().Equals(new object())
+        );
     }
 
     [Fact]

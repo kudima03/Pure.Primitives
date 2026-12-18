@@ -45,9 +45,11 @@ public sealed record AmpersandStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new AmpersandString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AmpersandString().Equals(new object())
+        );
     }
 
     [Fact]

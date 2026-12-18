@@ -15,7 +15,7 @@ public sealed record PercentString : IString
 
     public bool Equals(PercentString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

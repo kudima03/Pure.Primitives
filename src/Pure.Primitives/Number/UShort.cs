@@ -13,7 +13,7 @@ public sealed record UShort : INumber<ushort>
 
     public bool Equals(UShort? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

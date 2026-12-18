@@ -45,9 +45,11 @@ public sealed record WhitespaceStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new WhitespaceString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new WhitespaceString().Equals(new object())
+        );
     }
 
     [Fact]

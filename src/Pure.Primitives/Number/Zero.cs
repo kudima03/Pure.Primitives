@@ -9,7 +9,7 @@ public sealed record Zero<T> : INumber<T>
 
     public bool Equals(Zero<T>? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

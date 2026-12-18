@@ -23,7 +23,7 @@ public sealed record CurrentDateSnapshot : IDate
 
     public bool Equals(CurrentDateSnapshot? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

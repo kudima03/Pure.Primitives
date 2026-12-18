@@ -22,9 +22,11 @@ public sealed record ShortTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Short(8789).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Short(8789).Equals(new object())
+        );
     }
 
     [Fact]

@@ -82,9 +82,11 @@ public sealed record DoubleTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Double(0.187946582364598632987465).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Double(0.187946582364598632987465).Equals(new object())
+        );
     }
 
     [Fact]

@@ -45,9 +45,11 @@ public sealed record GreaterThanStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new GreaterThanString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new GreaterThanString().Equals(new object())
+        );
     }
 
     [Fact]

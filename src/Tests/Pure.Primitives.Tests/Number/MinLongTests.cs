@@ -21,9 +21,11 @@ public sealed record MinLongTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinLong().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinLong().Equals(new object())
+        );
     }
 
     [Fact]

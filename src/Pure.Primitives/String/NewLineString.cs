@@ -15,7 +15,7 @@ public sealed record NewLineString : IString
 
     public bool Equals(NewLineString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

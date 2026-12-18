@@ -21,9 +21,11 @@ public sealed record MinFloatTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinFloat().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinFloat().Equals(new object())
+        );
     }
 
     [Fact]

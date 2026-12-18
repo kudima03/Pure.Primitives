@@ -45,9 +45,11 @@ public sealed record DoubleQuoteStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new DoubleQuoteString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DoubleQuoteString().Equals(new object())
+        );
     }
 
     [Fact]

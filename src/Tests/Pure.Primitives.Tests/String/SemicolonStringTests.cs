@@ -45,9 +45,11 @@ public sealed record SemicolonStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new SemicolonString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SemicolonString().Equals(new object())
+        );
     }
 
     [Fact]

@@ -15,7 +15,7 @@ public sealed record WhitespaceString : IString
 
     public bool Equals(WhitespaceString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

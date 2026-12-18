@@ -24,7 +24,7 @@ public sealed record ULong : INumber<ulong>
 
     public bool Equals(ULong? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

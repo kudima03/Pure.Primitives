@@ -45,9 +45,11 @@ public sealed record AtStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new AtString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AtString().Equals(new object())
+        );
     }
 
     [Fact]

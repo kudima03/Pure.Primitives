@@ -21,9 +21,11 @@ public sealed record MinDecimalTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinDecimal().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinDecimal().Equals(new object())
+        );
     }
 
     [Fact]

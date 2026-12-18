@@ -21,9 +21,11 @@ public sealed record FalseTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new False().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new False().Equals(new object())
+        );
     }
 
     [Fact]

@@ -8,7 +8,7 @@ public sealed record MaxFloat : INumber<float>
 
     public bool Equals(MaxFloat? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

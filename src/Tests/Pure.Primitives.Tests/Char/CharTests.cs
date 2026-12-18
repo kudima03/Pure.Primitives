@@ -23,9 +23,11 @@ public sealed record CharTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Char('X').Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Char('X').Equals(new object())
+        );
     }
 
     [Fact]

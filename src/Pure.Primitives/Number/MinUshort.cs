@@ -8,7 +8,7 @@ public sealed record MinUshort : INumber<ushort>
 
     public bool Equals(MinUshort? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

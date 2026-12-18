@@ -49,9 +49,11 @@ public sealed record ZeroTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Zero<uint>().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Zero<uint>().Equals(new object())
+        );
     }
 
     [Fact]

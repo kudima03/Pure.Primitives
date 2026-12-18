@@ -17,7 +17,7 @@ public sealed record DotString : IString
 
     public bool Equals(DotString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

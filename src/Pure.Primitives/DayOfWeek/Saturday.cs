@@ -10,7 +10,7 @@ public sealed record Saturday : IDayOfWeek
 
     public bool Equals(Saturday? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

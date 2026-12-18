@@ -45,9 +45,11 @@ public sealed record EmptyStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new EmptyString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new EmptyString().Equals(new object())
+        );
     }
 
     [Fact]

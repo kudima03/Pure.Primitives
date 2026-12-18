@@ -15,7 +15,7 @@ public sealed record AmpersandString : IString
 
     public bool Equals(AmpersandString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

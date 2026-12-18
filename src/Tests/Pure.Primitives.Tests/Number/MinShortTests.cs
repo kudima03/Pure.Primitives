@@ -21,9 +21,11 @@ public sealed record MinShortTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinShort().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinShort().Equals(new object())
+        );
     }
 
     [Fact]

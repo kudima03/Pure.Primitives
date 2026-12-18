@@ -8,7 +8,7 @@ public sealed record MaxInt : INumber<int>
 
     public bool Equals(MaxInt? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

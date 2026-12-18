@@ -45,9 +45,11 @@ public sealed record RightRoundBracketStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new RightRoundBracketString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RightRoundBracketString().Equals(new object())
+        );
     }
 
     [Fact]

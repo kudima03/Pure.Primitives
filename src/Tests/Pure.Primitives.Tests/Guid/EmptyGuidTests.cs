@@ -21,9 +21,11 @@ public sealed record EmptyGuidTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new EmptyGuid().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new EmptyGuid().Equals(new object())
+        );
     }
 
     [Fact]

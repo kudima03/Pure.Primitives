@@ -36,9 +36,11 @@ public sealed record IntTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Int(1845986329).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Int(1845986329).Equals(new object())
+        );
     }
 
     [Fact]

@@ -45,9 +45,11 @@ public sealed record QuestionMarkStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new QuestionMarkString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new QuestionMarkString().Equals(new object())
+        );
     }
 
     [Fact]

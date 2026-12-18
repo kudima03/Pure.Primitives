@@ -21,9 +21,11 @@ public sealed record MinDoubleTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinDouble().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinDouble().Equals(new object())
+        );
     }
 
     [Fact]

@@ -15,7 +15,7 @@ public sealed record UnderscoreString : IString
 
     public bool Equals(UnderscoreString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

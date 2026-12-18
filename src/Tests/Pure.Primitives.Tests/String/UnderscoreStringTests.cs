@@ -45,9 +45,11 @@ public sealed record UnderscoreStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new UnderscoreString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new UnderscoreString().Equals(new object())
+        );
     }
 
     [Fact]

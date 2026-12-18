@@ -66,9 +66,11 @@ public sealed record FloatTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Float(0.187946582364598632987465F).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Float(0.187946582364598632987465F).Equals(new object())
+        );
     }
 
     [Fact]

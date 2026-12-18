@@ -8,7 +8,7 @@ public sealed record MinInt : INumber<int>
 
     public bool Equals(MinInt? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

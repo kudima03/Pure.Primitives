@@ -21,9 +21,11 @@ public sealed record MinUintTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinUint().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinUint().Equals(new object())
+        );
     }
 
     [Fact]

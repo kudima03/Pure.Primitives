@@ -50,9 +50,11 @@ public sealed record LongTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Long(18459863293736745).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Long(18459863293736745).Equals(new object())
+        );
     }
 
     [Fact]

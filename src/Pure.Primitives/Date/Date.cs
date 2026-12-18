@@ -45,7 +45,7 @@ public sealed record Date : IDate
 
     public bool Equals(Date? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

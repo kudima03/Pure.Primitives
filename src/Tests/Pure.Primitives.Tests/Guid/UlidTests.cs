@@ -59,9 +59,11 @@ public sealed record UlidTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Ulid().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Ulid().Equals(new object())
+        );
     }
 
     [Fact]

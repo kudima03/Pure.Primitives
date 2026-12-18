@@ -45,9 +45,11 @@ public sealed record TildeStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new TildeString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TildeString().Equals(new object())
+        );
     }
 
     [Fact]

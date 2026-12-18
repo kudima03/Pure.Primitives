@@ -45,9 +45,11 @@ public sealed record LessThanStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new LessThanString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LessThanString().Equals(new object())
+        );
     }
 
     [Fact]

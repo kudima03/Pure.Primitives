@@ -83,10 +83,10 @@ public sealed record DateTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(
-            new Date(new UShort(1), new UShort(1), new UShort(2000)).Equals(null)
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Date(new UShort(1), new UShort(1), new UShort(2000)).Equals(new object())
         );
     }
 

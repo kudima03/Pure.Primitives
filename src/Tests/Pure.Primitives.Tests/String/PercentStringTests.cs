@@ -45,9 +45,11 @@ public sealed record PercentStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new PercentString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PercentString().Equals(new object())
+        );
     }
 
     [Fact]

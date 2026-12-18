@@ -21,9 +21,11 @@ public sealed record MaxUintTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxUint().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxUint().Equals(new object())
+        );
     }
 
     [Fact]

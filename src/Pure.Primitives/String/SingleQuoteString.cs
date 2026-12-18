@@ -15,7 +15,7 @@ public sealed record SingleQuoteString : IString
 
     public bool Equals(SingleQuoteString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

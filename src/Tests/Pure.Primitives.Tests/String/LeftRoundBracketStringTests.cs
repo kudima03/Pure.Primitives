@@ -45,9 +45,11 @@ public sealed record LeftRoundBracketStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new LeftRoundBracketString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LeftRoundBracketString().Equals(new object())
+        );
     }
 
     [Fact]

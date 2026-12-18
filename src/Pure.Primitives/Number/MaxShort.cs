@@ -8,7 +8,7 @@ public sealed record MaxShort : INumber<short>
 
     public bool Equals(MaxShort? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

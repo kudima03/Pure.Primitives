@@ -21,9 +21,11 @@ public sealed record MinUlongTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MinUlong().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinUlong().Equals(new object())
+        );
     }
 
     [Fact]

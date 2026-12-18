@@ -15,7 +15,7 @@ public sealed record AsteriskString : IString
 
     public bool Equals(AsteriskString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

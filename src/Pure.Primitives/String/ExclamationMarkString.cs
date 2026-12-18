@@ -15,7 +15,7 @@ public sealed record ExclamationMarkString : IString
 
     public bool Equals(ExclamationMarkString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

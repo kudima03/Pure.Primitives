@@ -24,7 +24,7 @@ public sealed record Int : INumber<int>
 
     public bool Equals(Int? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

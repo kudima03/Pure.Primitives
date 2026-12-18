@@ -47,9 +47,11 @@ public sealed record NewLineStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new NewLineString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NewLineString().Equals(new object())
+        );
     }
 
     [Fact]

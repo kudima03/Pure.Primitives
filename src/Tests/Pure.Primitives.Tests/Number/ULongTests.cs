@@ -36,9 +36,11 @@ public sealed record ULongTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new ULong(ulong.MaxValue).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ULong(ulong.MaxValue).Equals(new object())
+        );
     }
 
     [Fact]

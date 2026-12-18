@@ -48,9 +48,11 @@ public sealed record CurrentTimeSnapshotTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new CurrentTimeSnapshot().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CurrentTimeSnapshot().Equals(new object())
+        );
     }
 
     [Fact]

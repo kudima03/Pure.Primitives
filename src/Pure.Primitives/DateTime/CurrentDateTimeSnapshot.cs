@@ -44,7 +44,7 @@ public sealed record CurrentDateTimeSnapshot : IDateTime
 
     public bool Equals(CurrentDateTimeSnapshot? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

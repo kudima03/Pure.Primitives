@@ -15,7 +15,7 @@ public sealed record LeftRoundBracketString : IString
 
     public bool Equals(LeftRoundBracketString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

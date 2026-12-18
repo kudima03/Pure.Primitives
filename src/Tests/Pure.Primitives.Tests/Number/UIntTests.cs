@@ -29,9 +29,11 @@ public sealed record UIntTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new UInt(754514523).Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new UInt(754514523).Equals(new object())
+        );
     }
 
     [Fact]

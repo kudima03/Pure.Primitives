@@ -36,7 +36,7 @@ public sealed record Float : INumber<float>
 
     public bool Equals(Float? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

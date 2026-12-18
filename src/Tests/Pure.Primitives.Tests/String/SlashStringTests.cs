@@ -45,9 +45,11 @@ public sealed record SlashStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new SlashString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SlashString().Equals(new object())
+        );
     }
 
     [Fact]

@@ -45,9 +45,11 @@ public sealed record HashStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new HashString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HashString().Equals(new object())
+        );
     }
 
     [Fact]

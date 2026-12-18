@@ -40,9 +40,11 @@ public sealed record CurrentDateTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new CurrentDate().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CurrentDate().Equals(new object())
+        );
     }
 
     [Fact]

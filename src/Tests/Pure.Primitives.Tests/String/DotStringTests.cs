@@ -45,9 +45,11 @@ public sealed record DotStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new DotString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DotString().Equals(new object())
+        );
     }
 
     [Fact]

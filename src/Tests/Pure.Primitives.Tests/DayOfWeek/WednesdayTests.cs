@@ -22,9 +22,11 @@ public sealed record WednesdayTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new Wednesday().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Wednesday().Equals(new object())
+        );
     }
 
     [Fact]

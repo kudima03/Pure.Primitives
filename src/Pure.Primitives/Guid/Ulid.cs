@@ -16,7 +16,7 @@ public sealed record Ulid : IGuid
 
     public bool Equals(Ulid? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

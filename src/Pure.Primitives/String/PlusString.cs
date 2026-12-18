@@ -15,7 +15,7 @@ public sealed record PlusString : IString
 
     public bool Equals(PlusString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

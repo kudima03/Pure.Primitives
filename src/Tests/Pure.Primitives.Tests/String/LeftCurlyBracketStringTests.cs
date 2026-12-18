@@ -45,9 +45,11 @@ public sealed record LeftCurlyBracketStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new LeftCurlyBracketString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LeftCurlyBracketString().Equals(new object())
+        );
     }
 
     [Fact]

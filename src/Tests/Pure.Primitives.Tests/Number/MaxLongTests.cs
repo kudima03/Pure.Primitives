@@ -21,9 +21,11 @@ public sealed record MaxLongTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new MaxLong().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaxLong().Equals(new object())
+        );
     }
 
     [Fact]

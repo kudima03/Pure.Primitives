@@ -45,9 +45,11 @@ public sealed record BackslashStringTests
     }
 
     [Fact]
-    public void NotEqualNull()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        Assert.False(new BackslashString().Equals(null));
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new BackslashString().Equals(new object())
+        );
     }
 
     [Fact]

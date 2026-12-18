@@ -15,7 +15,7 @@ public sealed record AtString : IString
 
     public bool Equals(AtString? other)
     {
-        return other is null ? false : throw new NotSupportedException();
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()
