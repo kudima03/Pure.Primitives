@@ -8,15 +8,21 @@ public sealed record CurrentDateTests
     [Fact]
     public void InitializeCorrectly()
     {
-        IDate value = new CurrentDate();
+        IDate date = new CurrentDate();
 
-        AssertMatchesClock(() => value.Day.NumberValue, now => now.Day);
-        AssertMatchesClock(() => value.Month.NumberValue, now => now.Month);
-        AssertMatchesClock(() => value.Year.NumberValue, now => now.Year);
+        DateOnly before = DateOnly.FromDateTime(System.DateTime.Now);
+        DateOnly actual = new DateOnly(
+            date.Year.NumberValue,
+            date.Month.NumberValue,
+            date.Day.NumberValue
+        );
+        DateOnly after = DateOnly.FromDateTime(System.DateTime.Now);
+
+        Assert.InRange(actual, before, after);
     }
 
     [Fact]
-    public void ReadClockOnEveryAccess()
+    public void CreateNewValueOnEveryAccess()
     {
         IDate value = new CurrentDate();
 
@@ -35,24 +41,5 @@ public sealed record CurrentDateTests
     public void ThrowExceptionOnToString()
     {
         _ = Assert.Throws<NotSupportedException>(() => new CurrentDate().ToString());
-    }
-
-    private static void AssertMatchesClock(
-        Func<ushort> component,
-        Func<System.DateTime, int> expected
-    )
-    {
-        int before;
-        ushort actual;
-        int after;
-
-        do
-        {
-            before = expected(System.DateTime.Now);
-            actual = component();
-            after = expected(System.DateTime.Now);
-        } while (before != after);
-
-        Assert.Equal(before, actual);
     }
 }

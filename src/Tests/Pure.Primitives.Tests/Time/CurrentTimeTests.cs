@@ -10,11 +10,45 @@ public sealed record CurrentTimeTests
     {
         ITime value = new CurrentTime();
 
-        AssertMatchesClock(() => value.Hour.NumberValue, now => now.Hour);
-        AssertMatchesClock(() => value.Minute.NumberValue, now => now.Minute);
-        AssertMatchesClock(() => value.Second.NumberValue, now => now.Second);
-        AssertMatchesClock(() => value.Millisecond.NumberValue, now => now.Millisecond);
-        AssertMatchesClock(() => value.Microsecond.NumberValue, now => now.Microsecond);
+        System.DateTime before;
+        TimeOnly actual;
+        System.DateTime after;
+
+        do
+        {
+            before = System.DateTime.Now;
+            actual = new TimeOnly(
+                value.Hour.NumberValue,
+                value.Minute.NumberValue,
+                value.Second.NumberValue,
+                value.Millisecond.NumberValue
+            );
+            after = System.DateTime.Now;
+        } while (before.Millisecond != after.Millisecond);
+
+        Assert.Equal(
+            new TimeOnly(before.Hour, before.Minute, before.Second, before.Millisecond),
+            actual
+        );
+    }
+
+    [Fact]
+    public void InitializeMicrosecondCorrectly()
+    {
+        ITime value = new CurrentTime();
+
+        int before;
+        int actual;
+        int after;
+
+        do
+        {
+            before = System.DateTime.Now.Microsecond;
+            actual = value.Microsecond.NumberValue;
+            after = System.DateTime.Now.Microsecond;
+        } while (before != after);
+
+        Assert.Equal(before, actual);
     }
 
     [Fact]
@@ -46,7 +80,7 @@ public sealed record CurrentTimeTests
     }
 
     [Fact]
-    public void ReadClockOnEveryAccess()
+    public void CreateNewValueOnEveryAccess()
     {
         ITime value = new CurrentTime();
 
@@ -68,24 +102,5 @@ public sealed record CurrentTimeTests
     public void ThrowExceptionOnToString()
     {
         _ = Assert.Throws<NotSupportedException>(() => new CurrentTime().ToString());
-    }
-
-    private static void AssertMatchesClock(
-        Func<ushort> component,
-        Func<System.DateTime, int> expected
-    )
-    {
-        int before;
-        ushort actual;
-        int after;
-
-        do
-        {
-            before = expected(System.DateTime.Now);
-            actual = component();
-            after = expected(System.DateTime.Now);
-        } while (before != after);
-
-        Assert.Equal(before, actual);
     }
 }

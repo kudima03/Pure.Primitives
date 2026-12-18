@@ -10,14 +10,56 @@ public sealed record CurrentDateTimeTests
     {
         IDateTime value = new CurrentDateTime();
 
-        AssertMatchesClock(() => value.Day.NumberValue, now => now.Day);
-        AssertMatchesClock(() => value.Month.NumberValue, now => now.Month);
-        AssertMatchesClock(() => value.Year.NumberValue, now => now.Year);
-        AssertMatchesClock(() => value.Hour.NumberValue, now => now.Hour);
-        AssertMatchesClock(() => value.Minute.NumberValue, now => now.Minute);
-        AssertMatchesClock(() => value.Second.NumberValue, now => now.Second);
-        AssertMatchesClock(() => value.Millisecond.NumberValue, now => now.Millisecond);
-        AssertMatchesClock(() => value.Microsecond.NumberValue, now => now.Microsecond);
+        System.DateTime before;
+        System.DateTime actual;
+        System.DateTime after;
+
+        do
+        {
+            before = System.DateTime.Now;
+            actual = new System.DateTime(
+                value.Year.NumberValue,
+                value.Month.NumberValue,
+                value.Day.NumberValue,
+                value.Hour.NumberValue,
+                value.Minute.NumberValue,
+                value.Second.NumberValue,
+                value.Millisecond.NumberValue
+            );
+            after = System.DateTime.Now;
+        } while (before.Millisecond != after.Millisecond);
+
+        Assert.Equal(
+            new System.DateTime(
+                before.Year,
+                before.Month,
+                before.Day,
+                before.Hour,
+                before.Minute,
+                before.Second,
+                before.Millisecond
+            ),
+            actual
+        );
+    }
+
+    [Fact]
+    public void InitializeMicrosecondCorrectly()
+    {
+        IDateTime value = new CurrentDateTime();
+
+        int before;
+        int actual;
+        int after;
+
+        do
+        {
+            before = System.DateTime.Now.Microsecond;
+            actual = value.Microsecond.NumberValue;
+            after = System.DateTime.Now.Microsecond;
+        } while (before != after);
+
+        Assert.Equal(before, actual);
     }
 
     [Fact]
@@ -49,7 +91,7 @@ public sealed record CurrentDateTimeTests
     }
 
     [Fact]
-    public void ReadClockOnEveryAccess()
+    public void CreateNewValueOnEveryAccess()
     {
         IDateTime value = new CurrentDateTime();
 
@@ -76,24 +118,5 @@ public sealed record CurrentDateTimeTests
     public void ThrowExceptionOnToString()
     {
         _ = Assert.Throws<NotSupportedException>(() => new CurrentDateTime().ToString());
-    }
-
-    private static void AssertMatchesClock(
-        Func<ushort> component,
-        Func<System.DateTime, int> expected
-    )
-    {
-        int before;
-        ushort actual;
-        int after;
-
-        do
-        {
-            before = expected(System.DateTime.Now);
-            actual = component();
-            after = expected(System.DateTime.Now);
-        } while (before != after);
-
-        Assert.Equal(before, actual);
     }
 }
