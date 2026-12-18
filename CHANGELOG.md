@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- `CurrentLocalDate` and `CurrentLocalTime`, which read the machine's local date and time on every access, and `CurrentLocalDateSnapshot` and `CurrentLocalTimeSnapshot`, which read them once at creation.
+
+### Changed
+- `CurrentDate`, `CurrentTime`, `CurrentDateTime` and their `*Snapshot` types now read UTC instead of the machine's local time, because `IDateTime` means a UTC instant. On a machine that does not run in UTC, they now return different values. If you need local time, use the new `CurrentLocal*` types.
+
 ## [4.0.0] — 2026-12-18
 
 ### Added
