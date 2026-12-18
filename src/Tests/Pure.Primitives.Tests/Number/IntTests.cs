@@ -28,6 +28,22 @@ public sealed record IntTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Int(1845986329).Equals(new Int(1845986329))
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Int(1845986329).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new Int(1845986329).GetHashCode());

@@ -13,6 +13,22 @@ public sealed record MinLongTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinLong().Equals(new MinLong())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MinLong().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new MinLong().GetHashCode());

@@ -37,6 +37,22 @@ public sealed record LeftSquareBracketStringTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LeftSquareBracketString().Equals(new LeftSquareBracketString())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LeftSquareBracketString().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

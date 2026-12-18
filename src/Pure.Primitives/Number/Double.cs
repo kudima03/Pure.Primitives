@@ -40,6 +40,11 @@ public sealed record Double : INumber<double>
 
     public double NumberValue => _lazyValue.Value;
 
+    public bool Equals(Double? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

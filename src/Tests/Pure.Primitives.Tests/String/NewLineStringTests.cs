@@ -39,6 +39,22 @@ public sealed record NewLineStringTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NewLineString().Equals(new NewLineString())
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NewLineString().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new NewLineString().GetHashCode());

@@ -6,6 +6,11 @@ public sealed record MinDecimal : INumber<decimal>
 {
     public decimal NumberValue => decimal.MinValue;
 
+    public bool Equals(MinDecimal? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

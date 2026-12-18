@@ -11,6 +11,11 @@ public sealed record Char : IChar
 
     public char CharValue { get; }
 
+    public bool Equals(Char? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

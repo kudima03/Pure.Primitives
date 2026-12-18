@@ -13,6 +13,11 @@ public sealed record BackslashString : IString
         return TextValue.Select(symbol => new Char.Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(BackslashString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

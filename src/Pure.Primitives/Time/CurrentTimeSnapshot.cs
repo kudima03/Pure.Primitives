@@ -27,6 +27,11 @@ public sealed record CurrentTimeSnapshot : ITime
 
     public INumber<ushort> Nanosecond => _time.Nanosecond;
 
+    public bool Equals(CurrentTimeSnapshot? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

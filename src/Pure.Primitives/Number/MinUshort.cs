@@ -6,6 +6,11 @@ public sealed record MinUshort : INumber<ushort>
 {
     public ushort NumberValue => ushort.MinValue;
 
+    public bool Equals(MinUshort? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

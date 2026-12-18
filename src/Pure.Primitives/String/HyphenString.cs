@@ -13,6 +13,11 @@ public sealed record HyphenString : IString
         return TextValue.Select(symbol => new Char.Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(HyphenString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

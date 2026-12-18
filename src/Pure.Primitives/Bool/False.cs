@@ -6,6 +6,11 @@ public sealed record False : IBool
 {
     public bool BoolValue => false;
 
+    public bool Equals(False? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

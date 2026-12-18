@@ -6,6 +6,11 @@ public sealed record MinUint : INumber<uint>
 {
     public uint NumberValue => uint.MinValue;
 
+    public bool Equals(MinUint? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

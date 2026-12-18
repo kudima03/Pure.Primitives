@@ -39,6 +39,11 @@ public sealed record DateTime : IDateTime
 
     public INumber<ushort> Nanosecond => _time.Nanosecond;
 
+    public bool Equals(DateTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

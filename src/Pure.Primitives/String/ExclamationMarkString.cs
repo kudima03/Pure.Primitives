@@ -13,6 +13,11 @@ public sealed record ExclamationMarkString : IString
         return TextValue.Select(symbol => new Char.Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(ExclamationMarkString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

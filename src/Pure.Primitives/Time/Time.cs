@@ -103,6 +103,11 @@ public sealed record Time : ITime
             ? field
             : throw new ArgumentException($"{nameof(Nanosecond)} field is not valid.");
 
+    public bool Equals(Time? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

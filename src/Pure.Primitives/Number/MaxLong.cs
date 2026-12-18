@@ -6,6 +6,11 @@ public sealed record MaxLong : INumber<long>
 {
     public long NumberValue => long.MaxValue;
 
+    public bool Equals(MaxLong? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

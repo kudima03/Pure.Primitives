@@ -6,6 +6,11 @@ public sealed record MaxInt : INumber<int>
 {
     public int NumberValue => int.MaxValue;
 
+    public bool Equals(MaxInt? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

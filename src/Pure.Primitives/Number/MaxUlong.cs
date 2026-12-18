@@ -6,6 +6,11 @@ public sealed record MaxUlong : INumber<ulong>
 {
     public ulong NumberValue => ulong.MaxValue;
 
+    public bool Equals(MaxUlong? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

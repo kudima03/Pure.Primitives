@@ -19,6 +19,11 @@ public sealed record UInt : INumber<uint>
 
     public uint NumberValue => _lazyValue.Value;
 
+    public bool Equals(UInt? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

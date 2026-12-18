@@ -15,6 +15,11 @@ public sealed record DotString : IString
         return TextValue.Select(symbol => new Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(DotString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

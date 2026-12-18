@@ -21,6 +21,11 @@ public sealed record CurrentDateSnapshot : IDate
 
     public INumber<ushort> Year => _date.Year;
 
+    public bool Equals(CurrentDateSnapshot? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

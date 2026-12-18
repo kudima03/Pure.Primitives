@@ -34,7 +34,7 @@ This is an **implementation NuGet library** — concrete `sealed record` types t
 - `Pure.Primitives.Guid` — `Guid`, `EmptyGuid`, `Ulid`
 - `Pure.Primitives.String` — `String` (converts any Pure interface to text) and named string constants (`EmptyString`, `ColonString`, etc.)
 
-**Implementation pattern:** every record holds a `private readonly Lazy<T>` field; the public property evaluates it. `GetHashCode` and `ToString` are overridden to `throw new NotSupportedException()` — record structural equality is intentionally disabled.
+**Implementation pattern:** every record holds a `private readonly Lazy<T>` field; the public property evaluates it. `Equals`, `GetHashCode` and `ToString` all `throw new NotSupportedException()` — record structural equality is intentionally disabled.
 
 **Composition:** constructors accept other Pure interfaces (e.g., `String(IDate)`, `Int(INumber<ushort>)`), so values can be composed without unwrapping to raw .NET types.
 

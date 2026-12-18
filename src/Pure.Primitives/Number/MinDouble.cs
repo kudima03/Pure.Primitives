@@ -6,6 +6,11 @@ public sealed record MinDouble : INumber<double>
 {
     public double NumberValue => double.MinValue;
 
+    public bool Equals(MinDouble? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

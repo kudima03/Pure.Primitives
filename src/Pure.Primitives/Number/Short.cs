@@ -11,6 +11,11 @@ public sealed record Short : INumber<short>
 
     public short NumberValue { get; }
 
+    public bool Equals(Short? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

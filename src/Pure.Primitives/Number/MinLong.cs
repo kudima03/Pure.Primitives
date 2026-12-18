@@ -6,6 +6,11 @@ public sealed record MinLong : INumber<long>
 {
     public long NumberValue => long.MinValue;
 
+    public bool Equals(MinLong? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

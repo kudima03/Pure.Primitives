@@ -12,6 +12,11 @@ public sealed record CurrentDate : IDate
 
     public INumber<ushort> Year => new UShort((ushort)System.DateTime.Now.Year);
 
+    public bool Equals(CurrentDate? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

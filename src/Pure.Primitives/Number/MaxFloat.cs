@@ -6,6 +6,11 @@ public sealed record MaxFloat : INumber<float>
 {
     public float NumberValue => float.MaxValue;
 
+    public bool Equals(MaxFloat? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
