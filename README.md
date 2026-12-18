@@ -75,6 +75,8 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 ITime now = new Time(TimeOnly.FromDateTime(System.DateTime.Now));
 ```
 
+`String` renders time as ISO 8601 with nanoseconds, for example `10:30:00.500123100`.
+
 ### Day of Week
 
 `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday` — each implements `IDayOfWeek` with `DayNumberValue` 1–7.

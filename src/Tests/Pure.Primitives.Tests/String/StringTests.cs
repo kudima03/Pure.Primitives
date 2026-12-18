@@ -14,9 +14,7 @@ using Pure.Primitives.DayOfWeek;
 using Pure.Primitives.Number;
 using Pure.Primitives.Random.Char;
 using Pure.Primitives.Random.Date;
-using Pure.Primitives.Random.DateTime;
 using Pure.Primitives.Random.Number;
-using Pure.Primitives.Random.Time;
 
 namespace Pure.Primitives.Tests.String;
 
@@ -54,22 +52,43 @@ public sealed record StringTests
     [Fact]
     public void InitializeFromDateTime()
     {
-        IDateTime value = new RandomDateTime();
-        IString parsed = new String(value);
-        Assert.Equal(
-            $"{value.Month.NumberValue}/{value.Day.NumberValue}/{value.Year.NumberValue} {value.Hour.NumberValue}:{value.Minute.NumberValue}:{value.Second.NumberValue}.{value.Millisecond.NumberValue}.{value.Microsecond.NumberValue}",
-            parsed.TextValue
+        IDateTime value = new Primitives.DateTime.DateTime(
+            new Primitives.Date.Date(new DateOnly(2026, 5, 22)),
+            CreateTime(13, 45, 59, 500, 123, 100)
         );
+        Assert.Equal("5/22/2026 13:45:59.500123100", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void PadTimeComponentsFromDateTime()
+    {
+        IDateTime value = new Primitives.DateTime.DateTime(
+            new Primitives.Date.Date(new DateOnly(2026, 5, 2)),
+            CreateTime(1, 2, 3, 4, 5, 6)
+        );
+        Assert.Equal("5/2/2026 01:02:03.004005006", new String(value).TextValue);
     }
 
     [Fact]
     public void InitializeFromTime()
     {
-        ITime value = new RandomTime();
-        IString parsed = new String(value);
-        Assert.Equal(
-            $"{value.Hour.NumberValue}:{value.Minute.NumberValue}:{value.Second.NumberValue}.{value.Millisecond.NumberValue}.{value.Microsecond.NumberValue}",
-            parsed.TextValue
+        ITime value = CreateTime(13, 45, 59, 500, 123, 100);
+        Assert.Equal("13:45:59.500123100", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void PadTimeComponentsFromTime()
+    {
+        ITime value = CreateTime(1, 2, 3, 4, 5, 6);
+        Assert.Equal("01:02:03.004005006", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void DistinguishTimesByNanosecond()
+    {
+        Assert.NotEqual(
+            new String(CreateTime(10, 30, 0, 500, 123, 100)).TextValue,
+            new String(CreateTime(10, 30, 0, 500, 123, 900)).TextValue
         );
     }
 
@@ -282,6 +301,25 @@ public sealed record StringTests
     {
         _ = Assert.Throws<NotSupportedException>(() =>
             new String("Test Value").ToString()
+        );
+    }
+
+    private static Primitives.Time.Time CreateTime(
+        ushort hour,
+        ushort minute,
+        ushort second,
+        ushort millisecond,
+        ushort microsecond,
+        ushort nanosecond
+    )
+    {
+        return new Primitives.Time.Time(
+            new UShort(hour),
+            new UShort(minute),
+            new UShort(second),
+            new UShort(millisecond),
+            new UShort(microsecond),
+            new UShort(nanosecond)
         );
     }
 }
