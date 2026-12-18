@@ -6,21 +6,19 @@ namespace Pure.Primitives.Time;
 
 public sealed record CurrentTime : ITime
 {
-    public INumber<ushort> Hour { get; } = new UShort((ushort)System.DateTime.Now.Hour);
+    public INumber<ushort> Hour => new UShort((ushort)System.DateTime.Now.Hour);
 
-    public INumber<ushort> Minute { get; } =
-        new UShort((ushort)System.DateTime.Now.Minute);
+    public INumber<ushort> Minute => new UShort((ushort)System.DateTime.Now.Minute);
 
-    public INumber<ushort> Second { get; } =
-        new UShort((ushort)System.DateTime.Now.Second);
+    public INumber<ushort> Second => new UShort((ushort)System.DateTime.Now.Second);
 
-    public INumber<ushort> Millisecond { get; } =
+    public INumber<ushort> Millisecond =>
         new UShort((ushort)System.DateTime.Now.Millisecond);
 
-    public INumber<ushort> Microsecond { get; } =
+    public INumber<ushort> Microsecond =>
         new UShort((ushort)System.DateTime.Now.Microsecond);
 
-    public INumber<ushort> Nanosecond { get; } =
+    public INumber<ushort> Nanosecond =>
         new UShort((ushort)System.DateTime.Now.Nanosecond);
 
     public override int GetHashCode()
