@@ -6,11 +6,11 @@ namespace Pure.Primitives.Date;
 
 public sealed record CurrentDate : IDate
 {
-    public INumber<ushort> Day { get; } = new UShort((ushort)System.DateTime.Now.Day);
+    public INumber<ushort> Day => new UShort((ushort)System.DateTime.Now.Day);
 
-    public INumber<ushort> Month { get; } = new UShort((ushort)System.DateTime.Now.Month);
+    public INumber<ushort> Month => new UShort((ushort)System.DateTime.Now.Month);
 
-    public INumber<ushort> Year { get; } = new UShort((ushort)System.DateTime.Now.Year);
+    public INumber<ushort> Year => new UShort((ushort)System.DateTime.Now.Year);
 
     public override int GetHashCode()
     {

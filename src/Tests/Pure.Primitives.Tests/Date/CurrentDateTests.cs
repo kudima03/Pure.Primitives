@@ -10,14 +10,25 @@ public sealed record CurrentDateTests
     {
         IDate date = new CurrentDate();
 
-        Assert.Equal(
-            DateOnly.FromDateTime(System.DateTime.Today),
-            new DateOnly(
-                date.Year.NumberValue,
-                date.Month.NumberValue,
-                date.Day.NumberValue
-            )
+        DateOnly before = DateOnly.FromDateTime(System.DateTime.Now);
+        DateOnly actual = new DateOnly(
+            date.Year.NumberValue,
+            date.Month.NumberValue,
+            date.Day.NumberValue
         );
+        DateOnly after = DateOnly.FromDateTime(System.DateTime.Now);
+
+        Assert.InRange(actual, before, after);
+    }
+
+    [Fact]
+    public void CreateNewValueOnEveryAccess()
+    {
+        IDate value = new CurrentDate();
+
+        Assert.NotSame(value.Day, value.Day);
+        Assert.NotSame(value.Month, value.Month);
+        Assert.NotSame(value.Year, value.Year);
     }
 
     [Fact]

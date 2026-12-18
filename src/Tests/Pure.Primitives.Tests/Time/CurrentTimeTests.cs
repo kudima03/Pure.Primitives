@@ -8,22 +8,88 @@ public sealed record CurrentTimeTests
     [Fact]
     public void InitializeCorrectly()
     {
-        TimeOnly time = new TimeOnly(
-            System.DateTime.Now.Hour,
-            System.DateTime.Now.Minute,
-            System.DateTime.Now.Second
-        );
+        ITime value = new CurrentTime();
 
-        ITime currentTime = new CurrentTime();
+        System.DateTime before;
+        TimeOnly actual;
+        System.DateTime after;
+
+        do
+        {
+            before = System.DateTime.Now;
+            actual = new TimeOnly(
+                value.Hour.NumberValue,
+                value.Minute.NumberValue,
+                value.Second.NumberValue,
+                value.Millisecond.NumberValue
+            );
+            after = System.DateTime.Now;
+        } while (before.Millisecond != after.Millisecond);
 
         Assert.Equal(
-            time,
-            new TimeOnly(
-                currentTime.Hour.NumberValue,
-                currentTime.Minute.NumberValue,
-                currentTime.Second.NumberValue
+            new TimeOnly(before.Hour, before.Minute, before.Second, before.Millisecond),
+            actual
+        );
+    }
+
+    [Fact]
+    public void InitializeMicrosecondCorrectly()
+    {
+        ITime value = new CurrentTime();
+
+        int before;
+        int actual;
+        int after;
+
+        do
+        {
+            before = System.DateTime.Now.Microsecond;
+            actual = value.Microsecond.NumberValue;
+            after = System.DateTime.Now.Microsecond;
+        } while (before != after);
+
+        Assert.Equal(before, actual);
+    }
+
+    [Fact]
+    public void AdvanceOnSameInstance()
+    {
+        ITime value = new CurrentTime();
+        ushort initial = value.Millisecond.NumberValue;
+
+        Assert.True(
+            SpinWait.SpinUntil(
+                () => value.Millisecond.NumberValue != initial,
+                TimeSpan.FromSeconds(5)
             )
         );
+    }
+
+    [Fact]
+    public void AdvanceNanosecondOnSameInstance()
+    {
+        ITime value = new CurrentTime();
+        ushort initial = value.Nanosecond.NumberValue;
+
+        Assert.True(
+            SpinWait.SpinUntil(
+                () => value.Nanosecond.NumberValue != initial,
+                TimeSpan.FromSeconds(5)
+            )
+        );
+    }
+
+    [Fact]
+    public void CreateNewValueOnEveryAccess()
+    {
+        ITime value = new CurrentTime();
+
+        Assert.NotSame(value.Hour, value.Hour);
+        Assert.NotSame(value.Minute, value.Minute);
+        Assert.NotSame(value.Second, value.Second);
+        Assert.NotSame(value.Millisecond, value.Millisecond);
+        Assert.NotSame(value.Microsecond, value.Microsecond);
+        Assert.NotSame(value.Nanosecond, value.Nanosecond);
     }
 
     [Fact]

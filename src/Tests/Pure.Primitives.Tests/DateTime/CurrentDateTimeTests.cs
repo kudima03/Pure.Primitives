@@ -8,23 +8,102 @@ public sealed record CurrentDateTimeTests
     [Fact]
     public void InitializeCorrectly()
     {
-        IDateTime date = new CurrentDateTime();
+        IDateTime value = new CurrentDateTime();
+
+        System.DateTime before;
+        System.DateTime actual;
+        System.DateTime after;
+
+        do
+        {
+            before = System.DateTime.Now;
+            actual = new System.DateTime(
+                value.Year.NumberValue,
+                value.Month.NumberValue,
+                value.Day.NumberValue,
+                value.Hour.NumberValue,
+                value.Minute.NumberValue,
+                value.Second.NumberValue,
+                value.Millisecond.NumberValue
+            );
+            after = System.DateTime.Now;
+        } while (before.Millisecond != after.Millisecond);
 
         Assert.Equal(
-            System.DateTime.Parse(System.DateTime.Now.ToString("s")),
             new System.DateTime(
-                new DateOnly(
-                    date.Year.NumberValue,
-                    date.Month.NumberValue,
-                    date.Day.NumberValue
-                ),
-                new TimeOnly(
-                    date.Hour.NumberValue,
-                    date.Minute.NumberValue,
-                    date.Second.NumberValue
-                )
+                before.Year,
+                before.Month,
+                before.Day,
+                before.Hour,
+                before.Minute,
+                before.Second,
+                before.Millisecond
+            ),
+            actual
+        );
+    }
+
+    [Fact]
+    public void InitializeMicrosecondCorrectly()
+    {
+        IDateTime value = new CurrentDateTime();
+
+        int before;
+        int actual;
+        int after;
+
+        do
+        {
+            before = System.DateTime.Now.Microsecond;
+            actual = value.Microsecond.NumberValue;
+            after = System.DateTime.Now.Microsecond;
+        } while (before != after);
+
+        Assert.Equal(before, actual);
+    }
+
+    [Fact]
+    public void AdvanceOnSameInstance()
+    {
+        IDateTime value = new CurrentDateTime();
+        ushort initial = value.Millisecond.NumberValue;
+
+        Assert.True(
+            SpinWait.SpinUntil(
+                () => value.Millisecond.NumberValue != initial,
+                TimeSpan.FromSeconds(5)
             )
         );
+    }
+
+    [Fact]
+    public void AdvanceNanosecondOnSameInstance()
+    {
+        IDateTime value = new CurrentDateTime();
+        ushort initial = value.Nanosecond.NumberValue;
+
+        Assert.True(
+            SpinWait.SpinUntil(
+                () => value.Nanosecond.NumberValue != initial,
+                TimeSpan.FromSeconds(5)
+            )
+        );
+    }
+
+    [Fact]
+    public void CreateNewValueOnEveryAccess()
+    {
+        IDateTime value = new CurrentDateTime();
+
+        Assert.NotSame(value.Day, value.Day);
+        Assert.NotSame(value.Month, value.Month);
+        Assert.NotSame(value.Year, value.Year);
+        Assert.NotSame(value.Hour, value.Hour);
+        Assert.NotSame(value.Minute, value.Minute);
+        Assert.NotSame(value.Second, value.Second);
+        Assert.NotSame(value.Millisecond, value.Millisecond);
+        Assert.NotSame(value.Microsecond, value.Microsecond);
+        Assert.NotSame(value.Nanosecond, value.Nanosecond);
     }
 
     [Fact]

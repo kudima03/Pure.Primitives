@@ -57,9 +57,9 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `Date` | `IDate` | Composed of `INumber<ushort>` day, month, year |
 | `Time` | `ITime` | Hour, minute, second, millisecond, microsecond, nanosecond |
 | `DateTime` | `IDateTime` | Composite of `IDate` and `ITime` |
-| `CurrentDate` | `IDate` | Today's date |
-| `CurrentTime` | `ITime` | Current time |
-| `CurrentDateTime` | `IDateTime` | Current date and time |
+| `CurrentDate` | `IDate` | Today's date, read from the clock on every access |
+| `CurrentTime` | `ITime` | Current time, read from the clock on every access |
+| `CurrentDateTime` | `IDateTime` | Current date and time, read from the clock on every access |
 | `DateValidState` | `IBool` | Whether a `Date` value is in range |
 | `TimeValidState` | `IBool` | Whether a `Time` value is in range |
 | `HoursValidState` | `IBool` | Whether hours are 0–23 |
@@ -68,6 +68,14 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `MillisecondsValidState` | `IBool` | Whether milliseconds are 0–999 |
 | `MicrosecondsValidState` | `IBool` | Whether microseconds are 0–999 |
 | `NanosecondsValidState` | `IBool` | Whether nanoseconds are 0–999 |
+
+`Current*` types read the clock separately for each component, so two components of one instance can come from different moments. When you need a consistent snapshot, take a single reading:
+
+```csharp
+ITime now = new Time(TimeOnly.FromDateTime(System.DateTime.Now));
+```
+
+`String` renders time as ISO 8601 with nanoseconds, for example `10:30:00.500123100`.
 
 ### Day of Week
 

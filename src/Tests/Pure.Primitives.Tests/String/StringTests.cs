@@ -14,9 +14,7 @@ using Pure.Primitives.DayOfWeek;
 using Pure.Primitives.Number;
 using Pure.Primitives.Random.Char;
 using Pure.Primitives.Random.Date;
-using Pure.Primitives.Random.DateTime;
 using Pure.Primitives.Random.Number;
-using Pure.Primitives.Random.Time;
 
 namespace Pure.Primitives.Tests.String;
 
@@ -54,22 +52,89 @@ public sealed record StringTests
     [Fact]
     public void InitializeFromDateTime()
     {
-        IDateTime value = new RandomDateTime();
-        IString parsed = new String(value);
-        Assert.Equal(
-            $"{value.Month.NumberValue}/{value.Day.NumberValue}/{value.Year.NumberValue} {value.Hour.NumberValue}:{value.Minute.NumberValue}:{value.Second.NumberValue}.{value.Millisecond.NumberValue}.{value.Microsecond.NumberValue}",
-            parsed.TextValue
+        IDateTime value = new Primitives.DateTime.DateTime(
+            new Primitives.Date.Date(new DateOnly(2026, 5, 22)),
+            new Primitives.Time.Time(
+                new UShort(13),
+                new UShort(45),
+                new UShort(59),
+                new UShort(500),
+                new UShort(123),
+                new UShort(100)
+            )
         );
+        Assert.Equal("5/22/2026 13:45:59.500123100", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void PadTimeComponentsFromDateTime()
+    {
+        IDateTime value = new Primitives.DateTime.DateTime(
+            new Primitives.Date.Date(new DateOnly(2026, 5, 2)),
+            new Primitives.Time.Time(
+                new UShort(1),
+                new UShort(2),
+                new UShort(3),
+                new UShort(4),
+                new UShort(5),
+                new UShort(6)
+            )
+        );
+        Assert.Equal("5/2/2026 01:02:03.004005006", new String(value).TextValue);
     }
 
     [Fact]
     public void InitializeFromTime()
     {
-        ITime value = new RandomTime();
-        IString parsed = new String(value);
-        Assert.Equal(
-            $"{value.Hour.NumberValue}:{value.Minute.NumberValue}:{value.Second.NumberValue}.{value.Millisecond.NumberValue}.{value.Microsecond.NumberValue}",
-            parsed.TextValue
+        ITime value = new Primitives.Time.Time(
+            new UShort(13),
+            new UShort(45),
+            new UShort(59),
+            new UShort(500),
+            new UShort(123),
+            new UShort(100)
+        );
+        Assert.Equal("13:45:59.500123100", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void PadTimeComponentsFromTime()
+    {
+        ITime value = new Primitives.Time.Time(
+            new UShort(1),
+            new UShort(2),
+            new UShort(3),
+            new UShort(4),
+            new UShort(5),
+            new UShort(6)
+        );
+        Assert.Equal("01:02:03.004005006", new String(value).TextValue);
+    }
+
+    [Fact]
+    public void DistinguishTimesByNanosecond()
+    {
+        Assert.NotEqual(
+            new String(
+                new Primitives.Time.Time(
+                    new UShort(10),
+                    new UShort(30),
+                    new UShort(0),
+                    new UShort(500),
+                    new UShort(123),
+                    new UShort(100)
+                )
+            ).TextValue,
+            new String(
+                new Primitives.Time.Time(
+                    new UShort(10),
+                    new UShort(30),
+                    new UShort(0),
+                    new UShort(500),
+                    new UShort(123),
+                    new UShort(900)
+                )
+            ).TextValue
         );
     }
 
