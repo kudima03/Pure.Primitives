@@ -22,6 +22,11 @@ public sealed record ULong : INumber<ulong>
 
     public ulong NumberValue => _lazyValue.Value;
 
+    public bool Equals(ULong? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -14,6 +14,20 @@ public sealed record SaturdayTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Saturday().Equals(new Saturday())
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new Saturday().Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new Saturday().GetHashCode());

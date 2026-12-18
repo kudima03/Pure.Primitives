@@ -41,6 +41,20 @@ public sealed record ZeroTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Zero<uint>().Equals(new Zero<uint>())
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new Zero<uint>().Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new Zero<uint>().GetHashCode());

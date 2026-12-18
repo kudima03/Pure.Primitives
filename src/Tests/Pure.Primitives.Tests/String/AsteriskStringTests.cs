@@ -37,6 +37,20 @@ public sealed record AsteriskStringTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AsteriskString().Equals(new AsteriskString())
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new AsteriskString().Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

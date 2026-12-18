@@ -14,6 +14,20 @@ public sealed record ThursdayTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Thursday().Equals(new Thursday())
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new Thursday().Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new Thursday().GetHashCode());

@@ -93,6 +93,20 @@ public sealed record CurrentTimeTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CurrentTime().Equals(new CurrentTime())
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new CurrentTime().Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new CurrentTime().GetHashCode());

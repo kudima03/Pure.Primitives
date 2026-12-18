@@ -72,6 +72,22 @@ public sealed record DoubleTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Double(0.187946582364598632987465).Equals(
+                new Double(0.187946582364598632987465)
+            )
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new Double(0.187946582364598632987465).Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

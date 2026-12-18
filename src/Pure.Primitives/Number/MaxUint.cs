@@ -6,6 +6,11 @@ public sealed record MaxUint : INumber<uint>
 {
     public uint NumberValue => uint.MaxValue;
 
+    public bool Equals(MaxUint? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

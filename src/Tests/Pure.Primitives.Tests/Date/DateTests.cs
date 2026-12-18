@@ -73,6 +73,24 @@ public sealed record DateTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Date(new UShort(1), new UShort(1), new UShort(2000)).Equals(
+                new Date(new UShort(1), new UShort(1), new UShort(2000))
+            )
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(
+            new Date(new UShort(1), new UShort(1), new UShort(2000)).Equals(null)
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

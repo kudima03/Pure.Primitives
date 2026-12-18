@@ -34,6 +34,11 @@ public sealed record Decimal : INumber<decimal>
 
     public decimal NumberValue => _lazyValue.Value;
 
+    public bool Equals(Decimal? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

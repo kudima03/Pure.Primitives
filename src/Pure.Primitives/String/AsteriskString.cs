@@ -13,6 +13,11 @@ public sealed record AsteriskString : IString
         return TextValue.Select(symbol => new Char.Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(AsteriskString? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

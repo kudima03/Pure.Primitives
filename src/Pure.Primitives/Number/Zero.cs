@@ -7,6 +7,11 @@ public sealed record Zero<T> : INumber<T>
 {
     public T NumberValue => T.Zero;
 
+    public bool Equals(Zero<T>? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

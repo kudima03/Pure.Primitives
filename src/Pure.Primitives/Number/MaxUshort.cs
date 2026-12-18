@@ -6,6 +6,11 @@ public sealed record MaxUshort : INumber<ushort>
 {
     public ushort NumberValue => ushort.MaxValue;
 
+    public bool Equals(MaxUshort? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

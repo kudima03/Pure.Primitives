@@ -43,6 +43,11 @@ public sealed record Date : IDate
             ? field
             : throw new ArgumentException($"{nameof(Year)} field is not valid");
 
+    public bool Equals(Date? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -22,6 +22,11 @@ public sealed record Int : INumber<int>
 
     public int NumberValue => _lazyValue.Value;
 
+    public bool Equals(Int? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

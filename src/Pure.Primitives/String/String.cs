@@ -157,6 +157,11 @@ public sealed record String : IString
         return _lazyValue.Value.Select(symbol => new Char.Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(String? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -8,6 +8,11 @@ public sealed record Friday : IDayOfWeek
 {
     public INumber<ushort> DayNumberValue => new UShort(5);
 
+    public bool Equals(Friday? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

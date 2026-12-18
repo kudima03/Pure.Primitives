@@ -34,6 +34,11 @@ public sealed record Float : INumber<float>
 
     public float NumberValue => _lazyValue.Value;
 
+    public bool Equals(Float? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

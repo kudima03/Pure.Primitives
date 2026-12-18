@@ -21,6 +21,11 @@ public sealed record CurrentTime : ITime
     public INumber<ushort> Nanosecond =>
         new UShort((ushort)System.DateTime.Now.Nanosecond);
 
+    public bool Equals(CurrentTime? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

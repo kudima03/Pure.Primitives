@@ -28,6 +28,11 @@ public sealed record Long : INumber<long>
 
     public long NumberValue => _lazyValue.Value;
 
+    public bool Equals(Long? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

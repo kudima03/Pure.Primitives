@@ -54,6 +54,22 @@ public sealed record DateTimeTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateTime(new Date(DateOnly.MaxValue)).Equals(
+                new DateTime(new Date(DateOnly.MaxValue))
+            )
+        );
+    }
+
+    [Fact]
+    public void NotEqualNull()
+    {
+        Assert.False(new DateTime(new Date(DateOnly.MaxValue)).Equals(null));
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

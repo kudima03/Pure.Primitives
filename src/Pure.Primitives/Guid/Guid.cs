@@ -14,6 +14,11 @@ public sealed record Guid : IGuid
 
     public System.Guid GuidValue { get; }
 
+    public bool Equals(Guid? other)
+    {
+        return other is null ? false : throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
