@@ -10,11 +10,11 @@ public sealed record CurrentDateTimeSnapshot : IDateTime
     public CurrentDateTimeSnapshot()
         : this(System.DateTime.Now) { }
 
-    private CurrentDateTimeSnapshot(System.DateTime now)
+    private CurrentDateTimeSnapshot(System.DateTime dateTime)
     {
         _dateTime = new DateTime(
-            new Date.Date(DateOnly.FromDateTime(now)),
-            new Time.Time(TimeOnly.FromDateTime(now))
+            new Date.Date(DateOnly.FromDateTime(dateTime)),
+            new Time.Time(TimeOnly.FromDateTime(dateTime))
         );
     }
 

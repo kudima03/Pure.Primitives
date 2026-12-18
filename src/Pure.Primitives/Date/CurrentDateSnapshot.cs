@@ -5,7 +5,15 @@ namespace Pure.Primitives.Date;
 
 public sealed record CurrentDateSnapshot : IDate
 {
-    private readonly IDate _date = new Date(DateOnly.FromDateTime(System.DateTime.Now));
+    private readonly IDate _date;
+
+    public CurrentDateSnapshot()
+        : this(DateOnly.FromDateTime(System.DateTime.Now)) { }
+
+    private CurrentDateSnapshot(DateOnly date)
+    {
+        _date = new Date(date);
+    }
 
     public INumber<ushort> Day => _date.Day;
 

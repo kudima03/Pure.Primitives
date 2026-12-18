@@ -5,7 +5,15 @@ namespace Pure.Primitives.Time;
 
 public sealed record CurrentTimeSnapshot : ITime
 {
-    private readonly ITime _time = new Time(TimeOnly.FromDateTime(System.DateTime.Now));
+    private readonly ITime _time;
+
+    public CurrentTimeSnapshot()
+        : this(TimeOnly.FromDateTime(System.DateTime.Now)) { }
+
+    private CurrentTimeSnapshot(TimeOnly time)
+    {
+        _time = new Time(time);
+    }
 
     public INumber<ushort> Hour => _time.Hour;
 
