@@ -57,12 +57,16 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `Date` | `IDate` | Composed of `INumber<ushort>` day, month, year |
 | `Time` | `ITime` | Hour, minute, second, millisecond, microsecond, nanosecond |
 | `DateTime` | `IDateTime` | Composite of `IDate` and `ITime` |
-| `CurrentDate` | `IDate` | Today's date, read from the clock on every access |
-| `CurrentTime` | `ITime` | Current time, read from the clock on every access |
-| `CurrentDateTime` | `IDateTime` | Current date and time, read from the clock on every access |
-| `CurrentDateSnapshot` | `IDate` | Today's date, read from the clock once at creation |
-| `CurrentTimeSnapshot` | `ITime` | Current time, read from the clock once at creation |
-| `CurrentDateTimeSnapshot` | `IDateTime` | Current date and time, read from the clock once at creation |
+| `CurrentDate` | `IDate` | Today's date in UTC, read from the clock on every access |
+| `CurrentTime` | `ITime` | Current time in UTC, read from the clock on every access |
+| `CurrentDateTime` | `IDateTime` | Current date and time in UTC, read from the clock on every access |
+| `CurrentDateSnapshot` | `IDate` | Today's date in UTC, read from the clock once at creation |
+| `CurrentTimeSnapshot` | `ITime` | Current time in UTC, read from the clock once at creation |
+| `CurrentDateTimeSnapshot` | `IDateTime` | Current date and time in UTC, read from the clock once at creation |
+| `CurrentLocalDate` | `IDate` | Today's date in the machine's time zone, read from the clock on every access |
+| `CurrentLocalTime` | `ITime` | Current time in the machine's time zone, read from the clock on every access |
+| `CurrentLocalDateSnapshot` | `IDate` | Today's date in the machine's time zone, read from the clock once at creation |
+| `CurrentLocalTimeSnapshot` | `ITime` | Current time in the machine's time zone, read from the clock once at creation |
 | `DateValidState` | `IBool` | Whether a `Date` value is in range |
 | `TimeValidState` | `IBool` | Whether a `Time` value is in range |
 | `HoursValidState` | `IBool` | Whether hours are 0–23 |
@@ -72,7 +76,9 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `MicrosecondsValidState` | `IBool` | Whether microseconds are 0–999 |
 | `NanosecondsValidState` | `IBool` | Whether nanoseconds are 0–999 |
 
-`CurrentDate`, `CurrentTime` and `CurrentDateTime` read the clock separately for each component, so two components of one instance can come from different moments. Use the matching `*Snapshot` type when all components must describe the same moment:
+`IDateTime` means a UTC instant, so `Current*` types read UTC. Local time is available only as a separate date or time, through the `CurrentLocal*` types.
+
+Types without the `Snapshot` suffix read the clock separately for each component, so two components of one instance can come from different moments. Use the matching `*Snapshot` type when all components must describe the same moment:
 
 ```csharp
 IDateTime createdAt = new CurrentDateTimeSnapshot();

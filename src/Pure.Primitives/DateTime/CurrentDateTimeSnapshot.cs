@@ -8,7 +8,7 @@ public sealed record CurrentDateTimeSnapshot : IDateTime
     private readonly IDateTime _dateTime;
 
     public CurrentDateTimeSnapshot()
-        : this(System.DateTime.Now) { }
+        : this(System.DateTime.UtcNow) { }
 
     private CurrentDateTimeSnapshot(System.DateTime dateTime)
         : this(

@@ -27,12 +27,14 @@ This is an **implementation NuGet library** — concrete `sealed record` types t
 - `Pure.Primitives.Bool` — `True`, `False`
 - `Pure.Primitives.Char` — `Char`
 - `Pure.Primitives.Number` — `Int`, `Long`, `Short`, `UInt`, `ULong`, `UShort`, `Double`, `Float`, `Decimal`, `Zero`, plus `Min*`/`Max*` boundary constants for each numeric type
-- `Pure.Primitives.Date` — `Date`, `CurrentDate`, `CurrentDateSnapshot`, and `*ValidState` types (each implements `IBool`)
-- `Pure.Primitives.Time` — `Time`, `CurrentTime`, `CurrentTimeSnapshot`, and `*ValidState` types
+- `Pure.Primitives.Date` — `Date`, `CurrentDate`, `CurrentDateSnapshot`, `CurrentLocalDate`, `CurrentLocalDateSnapshot`, and `*ValidState` types (each implements `IBool`)
+- `Pure.Primitives.Time` — `Time`, `CurrentTime`, `CurrentTimeSnapshot`, `CurrentLocalTime`, `CurrentLocalTimeSnapshot`, and `*ValidState` types
 - `Pure.Primitives.DateTime` — `DateTime`, `CurrentDateTime`, `CurrentDateTimeSnapshot`
 - `Pure.Primitives.DayOfWeek` — one record per day of the week (`Monday`…`Sunday`)
 - `Pure.Primitives.Guid` — `Guid`, `EmptyGuid`, `Ulid`
 - `Pure.Primitives.String` — `String` (converts any Pure interface to text) and named string constants (`EmptyString`, `ColonString`, etc.)
+
+**Time zones:** `IDateTime` means a UTC instant. `Current*` types read UTC; `CurrentLocal*` types read the machine's time zone. Do not add a local date-time type.
 
 **Implementation pattern:** every record holds a `private readonly Lazy<T>` field; the public property evaluates it. `Equals`, `GetHashCode` and `ToString` all `throw new NotSupportedException()` — record structural equality is intentionally disabled.
 

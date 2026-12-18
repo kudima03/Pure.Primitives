@@ -10,9 +10,9 @@ public sealed record CurrentDateTimeSnapshotTests
     {
         foreach (int _ in Enumerable.Range(0, 10000))
         {
-            System.DateTime before = System.DateTime.Now;
+            System.DateTime before = System.DateTime.UtcNow;
             IDateTime value = new CurrentDateTimeSnapshot();
-            System.DateTime after = System.DateTime.Now;
+            System.DateTime after = System.DateTime.UtcNow;
 
             System.DateTime actual = new System.DateTime(
                 value.Year.NumberValue,

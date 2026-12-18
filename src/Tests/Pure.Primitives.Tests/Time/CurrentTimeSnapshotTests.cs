@@ -10,9 +10,16 @@ public sealed record CurrentTimeSnapshotTests
     {
         foreach (int _ in Enumerable.Range(0, 10000))
         {
-            TimeOnly before = TimeOnly.FromDateTime(System.DateTime.Now);
-            ITime value = new CurrentTimeSnapshot();
-            TimeOnly after = TimeOnly.FromDateTime(System.DateTime.Now);
+            TimeOnly before;
+            ITime value;
+            TimeOnly after;
+
+            do
+            {
+                before = TimeOnly.FromDateTime(System.DateTime.UtcNow);
+                value = new CurrentTimeSnapshot();
+                after = TimeOnly.FromDateTime(System.DateTime.UtcNow);
+            } while (after < before);
 
             TimeOnly actual = new TimeOnly(
                 value.Hour.NumberValue,
