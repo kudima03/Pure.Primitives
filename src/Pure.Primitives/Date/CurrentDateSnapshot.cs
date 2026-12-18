@@ -8,11 +8,11 @@ public sealed record CurrentDateSnapshot : IDate
     private readonly IDate _date;
 
     public CurrentDateSnapshot()
-        : this(DateOnly.FromDateTime(System.DateTime.Now)) { }
+        : this(new Date(DateOnly.FromDateTime(System.DateTime.Now))) { }
 
-    private CurrentDateSnapshot(DateOnly date)
+    private CurrentDateSnapshot(IDate date)
     {
-        _date = new Date(date);
+        _date = date;
     }
 
     public INumber<ushort> Day => _date.Day;

@@ -8,11 +8,11 @@ public sealed record CurrentTimeSnapshot : ITime
     private readonly ITime _time;
 
     public CurrentTimeSnapshot()
-        : this(TimeOnly.FromDateTime(System.DateTime.Now)) { }
+        : this(new Time(TimeOnly.FromDateTime(System.DateTime.Now))) { }
 
-    private CurrentTimeSnapshot(TimeOnly time)
+    private CurrentTimeSnapshot(ITime time)
     {
-        _time = new Time(time);
+        _time = time;
     }
 
     public INumber<ushort> Hour => _time.Hour;

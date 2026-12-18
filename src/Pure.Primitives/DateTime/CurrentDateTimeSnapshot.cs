@@ -11,11 +11,17 @@ public sealed record CurrentDateTimeSnapshot : IDateTime
         : this(System.DateTime.Now) { }
 
     private CurrentDateTimeSnapshot(System.DateTime dateTime)
+        : this(
+            new DateTime(
+                new Date.Date(DateOnly.FromDateTime(dateTime)),
+                new Time.Time(TimeOnly.FromDateTime(dateTime))
+            )
+        )
+    { }
+
+    private CurrentDateTimeSnapshot(IDateTime dateTime)
     {
-        _dateTime = new DateTime(
-            new Date.Date(DateOnly.FromDateTime(dateTime)),
-            new Time.Time(TimeOnly.FromDateTime(dateTime))
-        );
+        _dateTime = dateTime;
     }
 
     public INumber<ushort> Day => _dateTime.Day;
