@@ -60,6 +60,9 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `CurrentDate` | `IDate` | Today's date, read from the clock on every access |
 | `CurrentTime` | `ITime` | Current time, read from the clock on every access |
 | `CurrentDateTime` | `IDateTime` | Current date and time, read from the clock on every access |
+| `CurrentDateSnapshot` | `IDate` | Today's date, read from the clock once at creation |
+| `CurrentTimeSnapshot` | `ITime` | Current time, read from the clock once at creation |
+| `CurrentDateTimeSnapshot` | `IDateTime` | Current date and time, read from the clock once at creation |
 | `DateValidState` | `IBool` | Whether a `Date` value is in range |
 | `TimeValidState` | `IBool` | Whether a `Time` value is in range |
 | `HoursValidState` | `IBool` | Whether hours are 0–23 |
@@ -69,10 +72,10 @@ Concrete implementations of immutable, composable primitive types for the **Pure
 | `MicrosecondsValidState` | `IBool` | Whether microseconds are 0–999 |
 | `NanosecondsValidState` | `IBool` | Whether nanoseconds are 0–999 |
 
-`Current*` types read the clock separately for each component, so two components of one instance can come from different moments. When you need a consistent snapshot, take a single reading:
+`CurrentDate`, `CurrentTime` and `CurrentDateTime` read the clock separately for each component, so two components of one instance can come from different moments. Use the matching `*Snapshot` type when all components must describe the same moment:
 
 ```csharp
-ITime now = new Time(TimeOnly.FromDateTime(System.DateTime.Now));
+IDateTime createdAt = new CurrentDateTimeSnapshot();
 ```
 
 `String` renders time as ISO 8601 with nanoseconds, for example `10:30:00.500123100`.
