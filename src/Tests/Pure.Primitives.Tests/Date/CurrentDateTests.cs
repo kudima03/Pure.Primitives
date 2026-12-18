@@ -8,17 +8,27 @@ public sealed record CurrentDateTests
     [Fact]
     public void InitializeCorrectly()
     {
-        IDate date = new CurrentDate();
+        IDate value = new CurrentDate();
 
-        DateOnly before = DateOnly.FromDateTime(System.DateTime.Now);
-        DateOnly actual = new DateOnly(
-            date.Year.NumberValue,
-            date.Month.NumberValue,
-            date.Day.NumberValue
+        DateOnly before;
+        (ushort Year, ushort Month, ushort Day) actual;
+        DateOnly after;
+
+        do
+        {
+            before = DateOnly.FromDateTime(System.DateTime.UtcNow);
+            actual = (
+                value.Year.NumberValue,
+                value.Month.NumberValue,
+                value.Day.NumberValue
+            );
+            after = DateOnly.FromDateTime(System.DateTime.UtcNow);
+        } while (before != after);
+
+        Assert.Equal(
+            ((ushort)before.Year, (ushort)before.Month, (ushort)before.Day),
+            actual
         );
-        DateOnly after = DateOnly.FromDateTime(System.DateTime.Now);
-
-        Assert.InRange(actual, before, after);
     }
 
     [Fact]

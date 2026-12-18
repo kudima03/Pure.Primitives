@@ -8,7 +8,7 @@ public sealed record CurrentTimeSnapshot : ITime
     private readonly ITime _time;
 
     public CurrentTimeSnapshot()
-        : this(new Time(TimeOnly.FromDateTime(System.DateTime.Now))) { }
+        : this(new Time(TimeOnly.FromDateTime(System.DateTime.UtcNow))) { }
 
     private CurrentTimeSnapshot(ITime time)
     {

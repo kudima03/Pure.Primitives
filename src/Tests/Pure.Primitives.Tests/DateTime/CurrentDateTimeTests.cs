@@ -16,7 +16,7 @@ public sealed record CurrentDateTimeTests
 
         do
         {
-            before = System.DateTime.Now;
+            before = System.DateTime.UtcNow;
             actual = new System.DateTime(
                 value.Year.NumberValue,
                 value.Month.NumberValue,
@@ -26,7 +26,7 @@ public sealed record CurrentDateTimeTests
                 value.Second.NumberValue,
                 value.Millisecond.NumberValue
             );
-            after = System.DateTime.Now;
+            after = System.DateTime.UtcNow;
         } while (before.Millisecond != after.Millisecond);
 
         Assert.Equal(
@@ -54,9 +54,9 @@ public sealed record CurrentDateTimeTests
 
         do
         {
-            before = System.DateTime.Now.Microsecond;
+            before = System.DateTime.UtcNow.Microsecond;
             actual = value.Microsecond.NumberValue;
-            after = System.DateTime.Now.Microsecond;
+            after = System.DateTime.UtcNow.Microsecond;
         } while (before != after);
 
         Assert.Equal(before, actual);
