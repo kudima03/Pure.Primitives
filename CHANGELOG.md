@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [4.1.0] — 2026-12-18
 
 ### Added
 - `CurrentLocalDate` and `CurrentLocalTime`, which read the machine's local date and time on every access, and `CurrentLocalDateSnapshot` and `CurrentLocalTimeSnapshot`, which read them once at creation.
