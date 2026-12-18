@@ -6,6 +6,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [4.0.0] — 2026-12-18
+
+### Added
+- `CurrentDateSnapshot`, `CurrentTimeSnapshot` and `CurrentDateTimeSnapshot`, which read the clock once at creation, so all components describe the same moment.
+
+### Changed
+- **Breaking:** `Equals` now throws `NotSupportedException` on every primitive, as `GetHashCode` and `ToString` already did. Previously, two instances holding equal values could silently compare as different. This also affects:
+  - `==` and `!=` between two different instances of the same concrete type: compare the underlying values instead, e.g. `a.NumberValue == b.NumberValue`.
+  - `x == null` on a non-null variable of a concrete type: use `x is null` instead.
+  - APIs that call `Equals` internally, such as `List<T>.Contains`.
+  - Your own records that hold primitives and use the generated `Equals`: give them their own `Equals`.
+- **Breaking:** `String(ITime)` and `String(IDateTime)` now render the time as ISO 8601 with nanoseconds: `10:30:0.500.123` becomes `10:30:00.500123100`. The date part is unchanged. Update any code that parses or compares this text.
+- `CurrentDate`, `CurrentTime` and `CurrentDateTime` now read the clock on every access instead of once at creation. Components of one instance can therefore come from different moments. To keep a fixed value, use the matching `*Snapshot` type.
+
+### Fixed
+- `String(ITime)` and `String(IDateTime)` no longer omit nanoseconds, so times that differ only in nanoseconds no longer produce the same text.
+
 ## [3.8.0] — 2026-11-11
 
 ### Added
